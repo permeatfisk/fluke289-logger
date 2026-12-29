@@ -1,0 +1,7 @@
+# Hämtas eller skapas på varje dator / downloaded or created on each computer
+.venv/
+__pycache__/
+# Personliga inställningar och egna mätningar / personal settings and measurements
+.claude/
+diagnos.txt
+*.csv

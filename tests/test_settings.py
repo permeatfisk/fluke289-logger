@@ -55,6 +55,9 @@ class SettingsTest(unittest.TestCase):
             self.app.processEvents()
             time.sleep(0.005)
 
+    def test_icon(self):
+        self.assertFalse(gui.QIcon(str(gui.ICON)).pixmap(48, 48).isNull())
+
     def test_defaults(self):
         w = self.window(0.2)
         self.assertEqual((w.live.interval.currentData(), w.live.window_box.currentData()), (1.0, 600))

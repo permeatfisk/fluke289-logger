@@ -30,13 +30,27 @@ yet. This project is not affiliated with Fluke Corporation.
 
    **Then restart the computer**, otherwise the change has no effect.
 
-4. Start the program:
+4. Install the program:
 
    ```bash
-   bash start-linux.sh
+   bash install-linux.sh
    ```
 
-The first start downloads about 100 MB and takes a few minutes. After that it is quick.
+This downloads about 100 MB and takes a few minutes. Then search for **Fluke** in the start menu.
+The program is installed for you only, in `~/.local/share/fluke289-logger`, and the downloaded
+folder can be deleted.
+
+**Update:** download the new version and run `install-linux.sh` again. Your settings are kept.
+Do the same if the program stops starting after a system upgrade.
+
+**Uninstall:** your logs are kept, and you are asked whether to keep your settings.
+
+```bash
+bash ~/.local/share/fluke289-logger/uninstall-linux.sh
+```
+
+**Just want to try it?** Skip step 4 and run `bash start-linux.sh`. Nothing is added to the start
+menu, and everything stays in the downloaded folder.
 
 ## Getting started on Windows
 
@@ -113,7 +127,7 @@ overwritten.
 
 - `fluke289/protocol.py` – the conversation with the meter, `simulator.py` – the simulated
   meter, `worker.py` – the background thread, `gui.py`, `plot.py` and `alarm.py` – the window,
-  `export.py` – CSV. Comments in the code are in Swedish.
+  `export.py` – CSV. `linux/common.sh` – shared by the Linux scripts. Comments in the code are in Swedish.
 - New language: copy `fluke289/lang/en.json` to for example `de.json` in the same folder, change
   `name` and `decimal` and translate the text to the right of each colon. Leave words in {braces}
   unchanged. The language shows up in the menu by itself. The tests tell you if a text is missing.

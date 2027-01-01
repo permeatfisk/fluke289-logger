@@ -30,13 +30,27 @@ Projektet har ingen koppling till Fluke Corporation.
 
    **Starta sedan om datorn**, annars märks inte ändringen.
 
-4. Starta programmet:
+4. Installera programmet:
 
    ```bash
-   bash starta-linux.sh
+   bash install-linux.sh
    ```
 
-Första starten hämtar cirka 100 MB och tar några minuter. Därefter går det snabbt.
+Det hämtar cirka 100 MB och tar några minuter. Sök sedan efter **Fluke** i startmenyn. Programmet
+installeras bara för dig, i `~/.local/share/fluke289-logger`, och den nedladdade mappen kan tas
+bort.
+
+**Uppdatera:** ladda ner den nya versionen och kör `install-linux.sh` igen. Dina inställningar
+finns kvar. Gör likadant om programmet slutar starta efter en systemuppgradering.
+
+**Avinstallera:** dina loggar finns kvar, och du får frågan om inställningarna ska vara kvar.
+
+```bash
+bash ~/.local/share/fluke289-logger/uninstall-linux.sh
+```
+
+**Vill du bara prova?** Hoppa över steg 4 och kör `bash starta-linux.sh`. Inget läggs i
+startmenyn, och allt stannar i den nedladdade mappen.
 
 ## Komma igång i Windows
 

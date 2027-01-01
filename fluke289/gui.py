@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from PySide6.QtCore import QLibraryInfo, QLocale, QSettings, QStandardPaths, Qt, QThread, QTranslator, Signal
-from PySide6.QtGui import QAction, QActionGroup, QPalette
+from PySide6.QtGui import QAction, QActionGroup, QIcon, QPalette
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QComboBox, QFileDialog, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView,
     QInputDialog,
@@ -29,6 +29,7 @@ from .protocol import KIND_TEXT, RECORDING, Display, MemoryItem, Reading, port_o
 from .worker import DEMO, Worker
 
 APP = "fluke289-logger"  # namnet som inställningarna sparas under
+ICON = Path(__file__).resolve().parent / "icon.svg"
 EPOCH = datetime(1970, 1, 1)
 FILTERS = {
     "CSV för svenskt Excel/LibreOffice (*.csv)": SWEDISH,
@@ -927,6 +928,9 @@ class Window(QMainWindow):
 
 def main() -> int:
     app = QApplication(sys.argv)
+    app.setApplicationName(APP)
+    app.setDesktopFileName(APP)  # kopplar fönstret till posten i startmenyn
+    app.setWindowIcon(QIcon(str(ICON)))
     app.setStyle("Fusion")
     settings = QSettings(APP, APP)
     language = i18n.choose(settings.value("language"), QLocale.system().name()[:2])

@@ -142,4 +142,5 @@ overwritten.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Parts build on other projects, see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

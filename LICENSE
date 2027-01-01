@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-------------------------------------------------------------------------------
-
-The format of the meter's memory, and the recorded replies used in
-tests/test_protocol.py, come from these projects, both under the MIT license
-with the same terms as above:
-
-dmm_util, https://github.com/fvaleur/dmm_util
-Copyright (c) 2011 Fredrik Valeur
-
-dmm_util (Python version), https://github.com/N0ury/dmm_util
-Copyright (c) 2019

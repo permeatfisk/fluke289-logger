@@ -139,4 +139,5 @@ kan du ändra i samma meny. Datum och tid läggs alltid till, så att ingen gamm
 
 ## Licens
 
-MIT, se [LICENSE](LICENSE).
+MIT, se [LICENSE](LICENSE). Delar bygger på andra projekt, se
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

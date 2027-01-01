@@ -18,7 +18,7 @@ new=yes
 # Filerna kopieras, så att den nedladdade mappen kan tas bort efteråt
 if ! [ "$PWD" -ef "$APP_DIR" ]; then
     mkdir -p "$APP_DIR" \
-        && cp -r fluke289 linux docs diagnos.py requirements.txt LICENSE README.md README.sv.md \
+        && cp -r fluke289 linux docs diagnos.py requirements.txt LICENSE THIRD-PARTY-NOTICES.md README.md README.sv.md \
                  start-linux.sh install-linux.sh uninstall-linux.sh "$APP_DIR/" \
         || fail "Kunde inte kopiera filerna." "Could not copy the files."
 fi

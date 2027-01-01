@@ -1,8 +1,8 @@
 """Kontrollerar programmet mot en riktig mätare och skriver rapporten diagnos.txt.
 
 Skickar bara läsande kommandon. Mätarens serienummer tas inte med i rapporten.
-Kör:  .venv/bin/python diagnos.py            (hittar USB-porten själv)
-      .venv/bin/python diagnos.py /dev/ttyUSB0
+Kör:  .venv/bin/python tools/diagnos.py               (hittar USB-porten själv)
+      .venv/bin/python tools/diagnos.py /dev/ttyUSB0
 
 Checks the program against a real meter and writes the report diagnos.txt.
 Only reads from the meter. The serial number is left out of the report, but the
@@ -17,6 +17,8 @@ from pathlib import Path
 
 from PySide6.QtCore import QLocale
 from serial.tools import list_ports
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # programmet ligger en mapp upp
 
 from fluke289 import i18n
 from fluke289.i18n import tr

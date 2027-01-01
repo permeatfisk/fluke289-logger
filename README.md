@@ -132,8 +132,8 @@ overwritten.
   `name` and `decimal` and translate the text to the right of each colon. Leave words in {braces}
   unchanged. The language shows up in the menu by itself. The tests tell you if a text is missing.
 - Tests: `.venv/bin/python -m unittest discover -s tests`
-- Troubleshooting: `.venv/bin/python diagnos.py` reads the meter and writes the report
-  `diagnos.txt`. The serial number is left out, but names and values from saved recordings are
+- Troubleshooting: `.venv/bin/python tools/diagnos.py` reads the meter and writes the report
+  `tools/diagnos.txt`. The serial number is left out, but names and values from saved recordings are
   included. Look through the file before you share it.
 - Live values follow Fluke's protocol description. It does not describe how to read the memory;
   that part builds on the mapping done in [dmm_util](https://github.com/fvaleur/dmm_util) by

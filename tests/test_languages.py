@@ -20,7 +20,7 @@ def texts_in_code() -> set[str]:
              *export.READING_COLUMNS, *export.READING_NAMES.values(), *gui.FILTERS,
              *gui.MemoryTab.COLUMNS, *(x[0] for x in gui.WINDOWS), *(x[0] for x in gui.THEMES),
              *(x[0] for x in gui.STOPS), *(x[0] for x in gui.STATS)}
-    for path in (*(ROOT / "fluke289").glob("*.py"), ROOT / "diagnos.py"):
+    for path in (*(ROOT / "fluke289").glob("*.py"), ROOT / "tools" / "diagnos.py"):
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "tr":
                 first = node.args[0]

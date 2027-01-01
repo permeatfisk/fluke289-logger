@@ -49,13 +49,13 @@ finns kvar. Gör likadant om programmet slutar starta efter en systemuppgraderin
 bash ~/.local/share/fluke289-logger/uninstall-linux.sh
 ```
 
-**Vill du bara prova?** Hoppa över steg 4 och kör `bash starta-linux.sh`. Inget läggs i
+**Vill du bara prova?** Hoppa över steg 4 och kör `bash start-linux.sh`. Inget läggs i
 startmenyn, och allt stannar i den nedladdade mappen.
 
 ## Komma igång i Windows
 
 1. Installera Python från <https://www.python.org/downloads/>.
-2. Packa upp zip-filen och dubbelklicka på `starta-windows.bat`.
+2. Packa upp zip-filen och dubbelklicka på `start-windows.bat`.
 
 Syns ingen port behöver IR-kabelns USB-krets en drivrutin (från kabelns tillverkare).
 
@@ -130,7 +130,7 @@ kan du ändra i samma meny. Datum och tid läggs alltid till, så att ingen gamm
   `name` och `decimal` och översätt texterna till höger om kolon. Ord inom {klamrar} ska stå
   kvar. Språket dyker upp i menyn av sig självt. Testerna säger till om någon text saknas.
 - Tester: `.venv/bin/python -m unittest discover -s tests`
-- Felsökning: `.venv/bin/python diagnos.py` läser av mätaren och skriver rapporten `diagnos.txt`.
+- Felsökning: `.venv/bin/python tools/diagnos.py` läser av mätaren och skriver rapporten `tools/diagnos.txt`.
   Serienumret tas inte med, men namn och värden från sparade inspelningar gör det. Titta
   igenom filen innan du delar den.
 - Livevärden följer Flukes protokollbeskrivning. Den beskriver inte hur minnet läses; det

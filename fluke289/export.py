@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .i18n import tr
-from .protocol import RECORDING, MemoryItem, Reading, Sample, unit_text
+from .protocol import RECORDING, MemoryItem, Reading, Sample, function_text, unit_text
 
 SWEDISH = "sv"  # semikolon och decimalkomma
 INTERNATIONAL = "en"  # komma och decimalpunkt
@@ -65,7 +65,7 @@ def log_row(now: datetime, elapsed: float, display) -> list:
     second = display.secondary
     return [now, round(elapsed, 3), r.value, unit_text(r.unit),
             second.value if second else None, unit_text(second.unit) if second else "",
-            display.primary_function, " ".join(display.modes), r.state_text, r.time]
+            function_text(display.primary_function), " ".join(display.modes), r.state_text, r.time]
 
 
 def memory_table(item: MemoryItem, samples: list[Sample]) -> tuple[list[str], list[list]]:

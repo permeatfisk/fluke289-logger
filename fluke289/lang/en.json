@@ -147,6 +147,14 @@
     "Live": "Live",
     "Referens": "Reference",
 
+    "Temperatur": "Temperature",
+    "Resistans": "Resistance",
+    "Resistans (låg)": "Resistance (low)",
+    "Konduktans": "Conductance",
+    "Kontinuitet": "Continuity",
+    "Kapacitans": "Capacitance",
+    "Diodtest": "Diode test",
+
     "Inspelning": "Recording",
     "Min/Max": "Min/Max",
     "Peak": "Peak",

@@ -83,6 +83,22 @@ def unit_text(unit: str) -> str:
     return UNITS.get(unit, unit)
 
 
+FUNCTIONS = {
+    "TEMPERATURE": "Temperatur", "OHMS": "Resistans", "OHMS_LOW": "Resistans (låg)",
+    "CONDUCTANCE": "Konduktans", "CONTINUITY": "Kontinuitet", "CAPACITANCE": "Kapacitans",
+    "DIODE_TEST": "Diodtest",
+}
+FUNCTION_PARTS = {"MV": "mV", "MA": "mA", "UA": "µA", "LOZ": "LoZ"}
+
+
+def function_text(function: str) -> str:
+    """Mätarens kodnamn som läsbar text: TEMPERATURE -> Temperatur, MV_AC -> mV AC."""
+    if function in FUNCTIONS:
+        return tr(FUNCTIONS[function])
+    text = " ".join(FUNCTION_PARTS.get(part, part) for part in function.split("_"))
+    return text.replace(" PLUS ", "+")
+
+
 def meter_time(seconds: float) -> datetime | None:
     """Mätarens klocka saknar tidszon: den räknar sekunder i lokal väggtid."""
     if not math.isfinite(seconds) or not 0 < seconds < 4102444800:  # till år 2100

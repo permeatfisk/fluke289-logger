@@ -83,8 +83,13 @@ class Plot(QWidget):
     def set_unit(self, label: str, unit: str) -> None:
         self.unit = unit
         axis = self.view.getAxis("left")
-        axis.enableAutoSIPrefix(unit.split(" ")[0] in SI_UNITS)
+        prefix = unit.split(" ")[0] in SI_UNITS
+        axis.enableAutoSIPrefix(prefix)
         axis.setLabel("" if label == unit else label, units=unit)
+        if not prefix:  # annars ligger skalan från förra enheten kvar, t.ex. µV när man byter till °C
+            axis.autoSIPrefixScale = 1.0
+            axis.picture = None
+            axis.update()
 
     def points(self) -> tuple[np.ndarray, np.ndarray]:
         """Punkterna som ritades senast: (tider, värden)."""

@@ -74,6 +74,11 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(d.modes, ["MIN_MAX_AVG"])
         self.assertEqual(d.readings["MINIMUM"].text, "-21.10 mV")
 
+    def test_function_names(self):
+        for code, text in (("TEMPERATURE", "Temperatur"), ("MV_AC", "mV AC"), ("UA_DC", "µA DC"),
+                           ("V_AC_PLUS_DC", "V AC+DC"), ("V_AC_LOZ", "V AC LoZ"), ("#99", "#99")):
+            self.assertEqual(p.function_text(code), text)
+
     def test_overload_has_no_value(self):
         r = p.parse_qdda(QDDA_1.replace("0.005029", "+9.99999999E+37").replace("NORMAL", "OL")).primary
         self.assertIsNone(r.value)

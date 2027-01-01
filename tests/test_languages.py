@@ -16,7 +16,7 @@ from fluke289 import export, gui, i18n, protocol  # noqa: E402
 def texts_in_code() -> set[str]:
     """Alla texter som programmet kan visa: det som står i tr(...) och i tabellerna."""
     found = {*protocol.MeterRejected.TEXTS.values(), *protocol.STATES.values(),
-             *protocol.KIND_TEXT.values(), *export.LOG_COLUMNS, *export.RECORDING_COLUMNS,
+             *protocol.KIND_TEXT.values(), *protocol.FUNCTIONS.values(), *export.LOG_COLUMNS, *export.RECORDING_COLUMNS,
              *export.READING_COLUMNS, *export.READING_NAMES.values(), *gui.FILTERS,
              *gui.MemoryTab.COLUMNS, *(x[0] for x in gui.WINDOWS), *(x[0] for x in gui.THEMES),
              *(x[0] for x in gui.STOPS), *(x[0] for x in gui.STATS)}

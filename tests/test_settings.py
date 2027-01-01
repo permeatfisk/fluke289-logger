@@ -58,6 +58,22 @@ class SettingsTest(unittest.TestCase):
     def test_icon(self):
         self.assertFalse(gui.QIcon(str(gui.ICON)).pixmap(48, 48).isNull())
 
+    def test_chart_scale_after_new_unit(self):
+        """19,6 °C ska inte visas som 1,96e+07 efter en mätning i mikrovolt."""
+        plot = gui.Plot()
+        self.addCleanup(plot.close)
+        plot.show()
+        axis = plot.view.getAxis("left")
+        for unit, value, scale in (("V AC", 5e-5, 1e6), ("°C", 19.6, 1), ("Ω", 5e6, 1e-6), ("%", 50, 1),
+                                   ("°F", 67, 1), ("V DC", 5e-3, 1e3)):
+            plot.set_data([], [])
+            plot.set_unit("X", unit)
+            plot.set_data([0, 1, 2], [value, value * 1.01, value * 0.99])
+            plot.view.enableAutoRange()
+            self.app.processEvents()
+            self.app.processEvents()
+            self.assertAlmostEqual(axis.autoSIPrefixScale, scale, msg=unit)
+
     def test_defaults(self):
         w = self.window(0.2)
         self.assertEqual((w.live.interval.currentData(), w.live.window_box.currentData()), (1.0, 600))

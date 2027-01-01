@@ -25,7 +25,7 @@ from .alarm import AlarmBox
 from .export import INTERNATIONAL, LOG_COLUMNS, SWEDISH, memory_table, save_table
 from .i18n import number, tr
 from .plot import Plot
-from .protocol import KIND_TEXT, RECORDING, Display, MemoryItem, Reading, port_order, unit_text
+from .protocol import KIND_TEXT, RECORDING, Display, MemoryItem, Reading, function_text, port_order, unit_text
 from .worker import DEMO, Worker
 
 APP = "fluke289-logger"  # namnet som inställningarna sparas under
@@ -266,12 +266,12 @@ class LiveTab(QWidget):
         if key != self._key:  # vredet har vridits: börja om
             self._key = key
             self.clear()
-            self.plot.set_unit(d.primary_function.replace("_", " "), unit_text(r.unit))
+            self.plot.set_unit(function_text(d.primary_function), unit_text(r.unit))
         self.value.setText(number(r.text))
         self.value.setEnabled(True)
         self._show_alarm(self.alarm.check(r))
         self.second.setText(number(d.secondary.text) if d.secondary else "")
-        parts = [d.primary_function.replace("_", " "),
+        parts = [function_text(d.primary_function),
                  tr("Auto område {range}" if d.auto_range else "Manuellt område {range}", range=d.range_text)]
         parts += [m.replace("_", " ") for m in d.modes]
         if r.state != "NORMAL":
@@ -381,7 +381,7 @@ class MemoryTab(QWidget):
         self.list.setRowCount(len(items))
         for i, item in enumerate(items):
             fill_row(self.list, i, [
-                tr(KIND_TEXT[item.kind]), item.name, item.function.replace("_", " "), item.start, item.end,
+                tr(KIND_TEXT[item.kind]), item.name, function_text(item.function), item.start, item.end,
                 item.sample_count if item.kind == RECORDING else len(item.readings)])
         self.table.setRowCount(0)
         self.plot_box.hide()
@@ -419,7 +419,7 @@ class MemoryTab(QWidget):
 
             unit = next((unit_text(r.unit) for s in points
                          for r in (s.primary, s.maximum) if r), "")
-            self.plot.set_unit(item.function.replace("_", " "), unit)
+            self.plot.set_unit(function_text(item.function), unit)
             self.plot.set_data([wall(s.start) for s in points],
                                [nan if s.average is None else s.average for s in points],
                                [number(s.minimum) for s in points], [number(s.maximum) for s in points])

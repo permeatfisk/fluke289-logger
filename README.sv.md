@@ -15,7 +15,8 @@ Projektet har ingen koppling till Fluke Corporation.
 
 ## Komma igång i Linux (Ubuntu, Debian, Mint)
 
-1. Packa upp zip-filen, till exempel i din hemmapp, och öppna mappen.
+1. Ladda ner **Source code (zip)** från [senaste versionen](https://github.com/permeatfisk/fluke289-logger/releases/latest),
+   packa upp den och öppna mappen.
 2. Högerklicka i mappen, välj **Öppna i terminal** och installera Pythons tillbehör:
 
    ```bash
@@ -55,7 +56,8 @@ startmenyn, och allt stannar i den nedladdade mappen.
 ## Komma igång i Windows
 
 1. Installera Python från <https://www.python.org/downloads/>.
-2. Packa upp zip-filen och dubbelklicka på `start-windows.bat`.
+2. Ladda ner **Source code (zip)** från [senaste versionen](https://github.com/permeatfisk/fluke289-logger/releases/latest),
+   packa upp den och dubbelklicka på `start-windows.bat`.
 
 Syns ingen port behöver IR-kabelns USB-krets en drivrutin (från kabelns tillverkare).
 
